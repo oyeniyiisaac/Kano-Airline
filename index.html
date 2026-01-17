@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div style="display: none;" id="inputWeight">Input your weight</div>
+    <input type="text" id="luggageInput" placeholder="Enter your luggage weight">
+    <button id="checkWeight">Show Luggage Weight</button>
+    <div id="showWeight">Show luggage weight...</div>
+</body>
+<script>
+    const btnWeight = document.getElementById('checkWeight')
+    btnWeight.addEventListener ('click', ()=>{
+        <!-- alert('Wait!') -->
+        if(luggageInput.value == '') {
+            inputWeight.style.display = 'block'
+            inputWeight.innerHTML = 'input your weight'
+        }else if (luggageInput.value <= 20){
+            inputWeight.style.display = 'none'
+            showWeight.innerHTML = 'your weight is underweight'
+        }else if(luggageInput.value >= 20 && luggageInput.value <= 30) {
+            inputWeight.style.display = 'none'
+            showWeight.innerHTML = 'your luggage is underweight'
+        }else {
+            showWeight.innerHTML = 'your luggage is Over weight'
+        }luggageInput.value = ''
+        
+    })
+</script>
+</html>
